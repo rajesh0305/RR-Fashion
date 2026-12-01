@@ -247,7 +247,10 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-wish
 document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();var q=document.getElementById("q").value.trim();if(q)location.hash="#search/"+encodeURIComponent(q)});
 document.addEventListener("click",function(e){var b=e.target.closest("[data-quick]");if(!b)return;var p=P(+b.dataset.quick);addToCart(p.id,p.sizes[0]);toast(p.name+" added to cart")});
 (function(){var q=document.getElementById("q"),sg=document.getElementById("sug");q.addEventListener("input",function(){var w=q.value.trim().toLowerCase();if(!w){sg.hidden=true;return}var m=PRODUCTS.filter(function(p){return (p.name+" "+p.cat).toLowerCase().indexOf(w)>-1}).slice(0,5);sg.innerHTML=m.length?m.map(function(p){return '<a href="#product/'+p.id+'">'+esc(p.name)+' <span style="color:var(--muted)">'+inr(p.price)+'</span></a>'}).join(""):'<a href="#search/'+encodeURIComponent(w)+'">Search for “'+esc(w)+'”</a>';sg.hidden=false});document.addEventListener("click",function(e){if(!e.target.closest("#sf"))sg.hidden=true});window.addEventListener("hashchange",function(){sg.hidden=true})})();
-window.addEventListener("hashchange",render);render();
+// Supabase adapter is loaded after this script; it owns the first render and hash routing.
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./backend.js"></script>
 </body>
 </html>
